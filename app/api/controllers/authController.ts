@@ -187,31 +187,72 @@ export const signin = async (req: Request) => {
     }
 
     let erpCookies: string[] = [];
-    const loginRes = await fetch(`${ERPNEXT_URL}/api/method/login`, {
+
+    // 1. Première tentative de connexion ERPnext
+    let loginRes = await fetch(`${ERPNEXT_URL}/api/method/login`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ usr: email, pwd: password })
     });
+
     if (loginRes.ok) {
       erpCookies = loginRes.headers.getSetCookie();
+      console.log('ERPnext login réussi dès la première tentative');
     } else {
-      const created = await createERPNextUser({
-        email,
-        first_name: user.username.split(' ')[0] || user.username,
-        last_name: user.username.split(' ').slice(1).join(' ') || 'User',
-        password,
-        company: user.companyName
+      console.log('Premier login ERPnext échoué, status:', loginRes.status);
+      // 2. Vérifier si l'utilisateur existe déjà dans ERPnext (avec admin)
+      const adminAuthRes = await fetch(`${ERPNEXT_URL}/api/method/login`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          usr: process.env.ERPNEXT_ADMIN_USER,
+          pwd: process.env.ERPNEXT_ADMIN_PASSWORD
+        })
       });
-      if (created) {
-        const retry = await fetch(`${ERPNEXT_URL}/api/method/login`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ usr: email, pwd: password })
-        });
-        if (retry.ok) erpCookies = retry.headers.getSetCookie();
+      if (!adminAuthRes.ok) {
+        console.error('Impossible de s\'authentifier en tant qu\'admin ERPnext');
+      } else {
+        const adminCookies = adminAuthRes.headers.getSetCookie().join('; ');
+        // Chercher l'utilisateur par email
+        const checkUserRes = await fetch(
+          `${ERPNEXT_URL}/api/resource/User?filters=[["email","=","${email}"]]`,
+          { headers: { Cookie: adminCookies } }
+        );
+        const userData = await checkUserRes.json();
+        const userExists = userData.data && userData.data.length > 0;
+
+        if (userExists) {
+          console.log('L\'utilisateur existe dans ERPnext mais le login a échoué → mot de passe incorrect ?');
+          return NextResponse.json({ message: 'Mot de passe incorrect pour ERPnext.' }, { status: 401 });
+        } else {
+          // L'utilisateur n'existe pas → on le crée
+          console.log('Utilisateur inexistant dans ERPnext, création...');
+          const created = await createERPNextUser({
+            email,
+            first_name: user.username.split(' ')[0] || user.username,
+            last_name: user.username.split(' ').slice(1).join(' ') || 'User',
+            password,
+            company: user.companyName
+          });
+          if (created) {
+            // Retenter le login
+            const retryRes = await fetch(`${ERPNEXT_URL}/api/method/login`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ usr: email, pwd: password })
+            });
+            if (retryRes.ok) {
+              erpCookies = retryRes.headers.getSetCookie();
+              console.log('Login ERPnext réussi après création');
+            } else {
+              console.log('Échec du login même après création');
+            }
+          }
+        }
       }
     }
 
+    // 3. Génération du token JWT local
     const token = jwt.sign({ id: user.id }, process.env.JWT_SECRET!, { expiresIn: '7d' });
     const response = NextResponse.json({
       message: 'Connexion réussie',
@@ -220,7 +261,11 @@ export const signin = async (req: Request) => {
     }, { status: 200 });
 
     response.cookies.set('access_token', token, { httpOnly: true, path: '/', maxAge: 60*60*24*7 });
-    if (erpCookies.length > 0) setERPNextCookies(response, erpCookies);
+    if (erpCookies.length > 0) {
+      setERPNextCookies(response, erpCookies);
+    } else {
+      console.warn('Aucun cookie ERPnext défini, l\'utilisateur devra peut-être se reconnecter manuellement');
+    }
 
     return response;
   } catch (error: any) {
