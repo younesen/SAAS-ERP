@@ -1,0 +1,126 @@
+@import '../../app//Styles/theme.scss';
+
+
+.testimonialsSection {
+  width: 100%;
+  height: auto;
+  padding: $spacing-large; // Add padding on all sides
+  background: $background-light-alt;
+  font-family: $font-main; // Apply the main font
+  max-width: 1200px; // Adjust as necessary
+  margin-left: auto; // Center the section
+  margin-right: auto; // Center the section
+  
+  .container {
+    max-width: 1200px; // Set max width for the container
+    margin-left: auto; // Center container horizontally
+    margin-right: auto; // Center container horizontally
+    padding: 0 $spacing-medium; // Left and right padding inside the container 
+    text-align: center;
+  }
+  .title {
+    font-family: $font-main; // Apply font to title
+    font-size: 2.5rem;
+    color: $primary-color;
+    margin-bottom: $spacing-medium;
+  }
+
+  .subtitle {
+    font-family: $font-main; // Apply font to subtitle
+    font-size: 1.5rem;
+    color: $text-muted;
+    margin-bottom: $spacing-medium;
+  }
+
+  .description {
+    font-family: $font-main; // Apply font to description
+    font-size: 1.25rem;
+    color: $text-dark;
+    margin-bottom: $spacing-large;
+  }
+
+  .sliderWrapper {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+
+    .sliderContent {
+      display: flex;
+      transition: transform 0.5s ease-in-out;
+    }
+
+    .slide {
+      min-width: 100%;
+      padding: $spacing-large;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: $background-light;
+      border-radius: $border-radius;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+
+      .testimonialText {
+        font-family: $font-main; // Apply font to testimonial text
+        font-size: 1.5rem;
+        font-style: italic;
+        color: $text-dark;
+        margin-bottom: $spacing-small;
+      }
+
+      .testimonialAuthor {
+        font-family: $font-main; // Apply font to author
+        font-size: 1.25rem;
+        font-weight: bold;
+        color: $primary-color;
+      }
+    }
+  }
+
+  .navButtonLeft,
+  .navButtonRight {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+
+    .navButton {
+      background: $primary-color;
+      color: $text-light;
+      padding: $spacing-small;
+      border-radius: 50%;
+      cursor: pointer;
+     
+
+      &:hover {
+       background-color: $text-light;
+       color: $primary-color;
+       border: 2px solid $primary-color;
+      }
+    }
+  }
+
+  .navButtonLeft {
+    left: $spacing-small;
+  } 
+
+  .navButtonRight {
+    right: $spacing-small;
+  }
+
+  .ctaButton {
+    margin-top: $spacing-large;
+    background-color: $primary-color;
+    color: $text-light; 
+    padding: $spacing-medium $spacing-large;
+    border: 2px solid $primary-color;
+    transition: background 0.3s;
+    border-radius: 5px;
+
+    &:hover {
+      background-color: $text-light;
+      color: $primary-color;
+      border: 2px solid $primary-color;
+    }
+  }
+}

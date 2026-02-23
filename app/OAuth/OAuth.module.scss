@@ -1,0 +1,48 @@
+@import '../../app/Styles/theme.scss';
+
+.googleSigninButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #ffffff; 
+  color: #757575; 
+  padding: $spacing-small $spacing-medium; 
+  border: 1px solid #d9d9d9; 
+  border-radius: $border-radius; 
+  font-size: 0.875rem; 
+  font-weight: 500;
+  text-transform: uppercase; 
+  cursor: pointer;
+  transition: opacity 0.3s ease, background-color 0.3s ease;
+  box-shadow: 0px 1px 3px rgba(0, 0, 0, 0.1); 
+  height: 40px;
+  max-width: 250px; 
+  margin: 0 auto; 
+
+  &:hover {
+    opacity: 0.9;
+    background-color: #f8f9fa; 
+  }
+
+  &:active {
+    background-color: #eaeaea; 
+    box-shadow: inset 0px 2px 3px rgba(0, 0, 0, 0.1); 
+  }
+
+  &:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+  }
+
+  .googleIcon {
+    width: 40px; 
+    height: 30px;
+    margin-right: 8px;
+
+  span {
+    color: #757575; 
+    font-size: 0.875rem; 
+    font-weight: 400; 
+  }
+}
+}

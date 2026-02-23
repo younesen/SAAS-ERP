@@ -1,0 +1,98 @@
+@import '../../app//Styles/theme.scss';
+
+
+.footer {
+    background-color: $background-light; // Dark background color
+    color: $primary-color; // Light text color
+    padding: $spacing-large 0; // Padding for the footer
+    max-width: 1200px; // Adjust as necessary
+    margin-left: auto; // Center the section
+    margin-right: auto; // Center the section
+
+    .container {
+        width: $frame-width-large; // Set the width based on variable
+        margin: 0 auto; // Center the footer
+        padding: 0 $spacing-medium; // Horizontal padding
+
+        display: flex; // Use flexbox for layout
+        flex-direction: row; // Row layout for all screens
+        justify-content: space-between; // Space between items
+        align-items: center; // Align items vertically centered
+    }
+
+    .contactLegalContainer {
+        display: flex;
+        flex-direction: row; // Always row layout
+        align-items: center; // Center items vertically
+        margin-top: 0; // No top margin needed
+
+        .legalLinks {
+            margin-left: $spacing-large; // Space between contact info and legal links
+        }
+    }
+
+    .linkList {
+        display: flex; // Use flexbox for layout
+        flex-direction: row; // Row layout for all screens
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        gap: $spacing-medium; // Space between links
+
+        li {
+            margin-bottom: 0; // No bottom margin needed
+        }
+    }
+
+    .link {
+        color: $primary-color; // Link color
+        text-decoration: none;
+
+        &:hover {
+            text-decoration: none; // Underline on hover
+        }
+    }
+
+    .socialLinks {
+        display: flex; // Use flexbox for layout
+        flex-direction: row; // Always row layout
+        align-items: center; // Center items vertically
+        gap: $spacing-medium; // Space between icons
+        margin-bottom: 0; // No bottom margin needed
+    }
+
+    .socialLink {
+        display: flex;
+        align-items: center;
+        color: $primary-color; // Link color
+        text-decoration: none;
+        transition: color 0.3s;
+
+        &:hover {
+            color: $secondary-color; // Change color on hover
+        }
+    }
+
+    .icon {
+        font-size: 24px; // Icon size
+        margin-right: $spacing-small; // Space to the right of the icon
+    }
+
+    .socialText {
+        display: none;
+
+        @media (min-width: 768px) {
+            display: inline; // Show text on larger screens
+        }
+    }
+
+    .contactInfo {
+        text-align: center; // Center text
+        font-size: 14px; // Font size for contact info
+        margin: 0; // No margin
+
+        @media (min-width: 768px) {
+            margin-right: $spacing-large; // Space to the right on larger screens
+        }
+    }
+}

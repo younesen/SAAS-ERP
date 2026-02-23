@@ -1,0 +1,82 @@
+@import '../../app/Styles/theme.scss';
+
+.hero {
+  position: relative;
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+  padding: $spacing-large 20px;
+  overflow: hidden;
+  min-height: 80vh; 
+
+  .slider {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1; // Place the video behind the text
+    overflow: hidden;
+
+    video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover; // Ensures the video covers the container
+    }
+  }
+
+  .textContainer {
+    position: relative;
+    z-index: 2; // Brings textContainer above the video
+    max-width: 100%;
+    border-radius: 8px;
+    color: $text-dark;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    margin: auto;
+
+    h1, h2 {
+      font-size: 2rem;
+      margin: 0.25em 0;
+      font-weight: 700;
+      line-height: 1.2;
+      color: $text-dark; 
+    }
+
+    p {
+      font-size: 1.2rem;
+      line-height: 1.6;
+      margin: 0.5rem 0;
+      max-width: 45rem;
+      color: $text-dark; 
+    }
+
+    .ctaButtons {
+      display: flex;
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+
+      a {
+        font-size: 1rem;
+        padding: 0.75rem 1.5rem;
+        background-color: $primary-color;
+        color: #ffffff;
+        border-radius: 4px;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+
+        &:hover {
+          background-color: #ffffff;
+          color: $primary-color;
+          border: 1px solid $primary-color;
+          box-shadow: 0 6px 15px rgba(0, 0, 0, 0.25);
+        }
+      }
+    }
+  }
+}

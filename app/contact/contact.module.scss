@@ -1,0 +1,120 @@
+@import '../../app/Styles/theme.scss';
+
+.contact-section {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: $spacing-large;
+  background-color: $background-light;
+
+  .contact-container {
+    width: 100%;
+    max-width: $frame-width-large;
+    background-color: $background-light;
+    padding: $spacing-large;
+    border-radius: $border-radius;
+    box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.1);
+
+    h2 {
+      font-family: $font-main; 
+      font-size: 2rem;
+      font-weight: bold;
+      margin-bottom: $spacing-medium;
+      text-align: center;
+      color: $primary-color;
+    }
+
+    p {
+      font-family: $font-main; 
+      text-align: center;
+      color: $text-muted;
+      margin-bottom: $spacing-large;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+
+      .form-group { 
+        margin-bottom: $spacing-medium;
+
+        label {
+          display: block;
+          font-family: $font-main; 
+          font-weight: 600;
+          margin-bottom: $spacing-small;
+          color: $text-dark;
+        }
+
+        input,
+        textarea,
+        select {
+          appearance: none; // Désactiver l'apparence par défaut (générique)
+          -webkit-appearance: none; // Désactiver pour Safari (iOS et macOS)
+          -moz-appearance: none; // Désactiver pour Firefox
+          width: 100%;
+          padding: $spacing-medium;
+          border: 1px solid $text-muted;
+          border-radius: $border-radius;
+          outline: none;
+          font-family: $font-main; 
+          font-size: 1rem;
+          transition: all 0.3s ease;
+          box-sizing: border-box; 
+
+          &:focus {
+            border-color: $primary-color;
+            box-shadow: 0 0 5px rgba(24, 104, 219, 0.5);
+          }
+        }
+      }
+
+      button {
+        background-color: $primary-color;
+        color: $text-light;
+        padding: $spacing-medium;
+        border: none;
+        border-radius: $border-radius;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-transform: uppercase;
+        font-weight: bold;
+
+        &:hover {
+          background-color: $text-light;
+          color: $primary-color;
+          border: 2px solid $primary-color;
+        }
+      }
+    }
+  }
+}
+
+.success-message {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background-color: $background-light;
+
+  .message-box {
+    background-color: $background-light;
+    padding: $spacing-large;
+    border-radius: $border-radius;
+    box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.1);
+    text-align: center;
+
+    h2 {
+      font-family: $font-main;
+      font-size: 1.5rem;
+      color: $primary-color;
+      margin-bottom: $spacing-medium;
+    }
+
+    p {
+      font-family: $font-main;
+      color: $text-dark;
+    }
+  }
+}

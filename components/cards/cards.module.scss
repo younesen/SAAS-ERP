@@ -1,0 +1,163 @@
+@import '../../app/Styles/theme.scss';
+
+.features-section {
+  font-family: $font-main; // Apply the main font to the entire features section
+  width: 100%;
+  padding: $spacing-large; // Add padding on all sides for overall spacing
+  background-color: $background-light;
+
+  // Add max-width and center section
+  max-width: 1200px; // Adjust as necessary
+  margin-left: auto; // Center the section
+  margin-right: auto; // Center the section
+
+  .features-header {
+    text-align: center;
+    margin-bottom: $spacing-large;
+
+    h2 {
+      font-family: $font-main; // Apply font to the header
+      font-size: 2.5rem;
+      font-weight: bold;
+      color: $primary-color;
+    }
+
+    p {
+      font-family: $font-main; // Apply font to the paragraph
+      font-size: 1rem;
+      color: $text-muted;
+      margin-top: $spacing-small;
+      max-width: 48rem;
+      margin-left: auto; // Center the paragraph
+      margin-right: auto; // Center the paragraph
+    }
+    .button-group {
+      display: flex;
+      justify-content: center;
+      margin-top: $spacing-large;
+      gap: $spacing-small;
+
+      button {
+        font-family: $font-main; // Apply font to buttons
+        border: 1px solid $primary-color;
+        color: $primary-color;
+        padding: $spacing-small $spacing-medium;
+        border-radius: 9999px;
+        cursor: pointer;
+        transition: background-color 0.3s ease, color 0.3s ease;
+
+        &:hover {
+          background-color: $primary-color;
+          color: $text-light;
+        }
+
+        &.active {
+          background-color: $primary-color;
+          color: $text-light;
+        }
+      }
+    }
+  }
+
+  .features-dynamic-content {
+    display: flex;
+    flex-direction: column; // Maintain column layout for text above image
+    align-items: center; // Center elements
+    justify-content: center;
+    background-color: $background-light-alt;
+    padding: $spacing-large;
+    border-radius: $border-radius;
+    box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.1);
+    margin-bottom: $spacing-large;
+
+    .text-content {
+      text-align: center; // Center the text
+      margin-bottom: $spacing-medium; // Add space between text and image
+
+      p {
+        font-family: $font-main; // Apply font to paragraph in text content
+        font-size: 1rem;
+        color: $text-dark;
+      }
+    }
+
+    .image-content {
+      width: 30%; // Full width for image
+      display: flex;
+      justify-content: center; // Center the image
+  
+      img {
+          border-radius: $border-radius; // Apply border radius for images
+          width: 70%; // Make images responsive
+          height: auto; // Maintain aspect ratio
+      }
+    }
+  }
+
+  .features-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: $spacing-large;
+
+    @media (min-width: 640px) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @media (min-width: 1024px) {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .feature-card {
+      background-color: $background-light-alt;
+      padding: $spacing-large;
+      border-radius: $border-radius;
+      box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.1);
+      transition: box-shadow 0.3s ease;
+
+      &:hover {
+        box-shadow: 0px 6px 20px rgba(0, 0, 0, 0.15); 
+      }
+
+      .text-over-image {
+        text-align: center; // Center the text over the image
+        margin-bottom: $spacing-medium; // Space between text and image
+
+        h3 {
+          font-family: $font-main; // Apply font to the card title
+          font-size: 1.5rem;
+          font-weight: 600;
+          color: $text-dark;
+          margin-bottom: 0.5rem;
+        }
+
+        p {
+          font-family: $font-main; // Apply font to the card paragraph
+          color: $text-dark;
+        }
+      }
+
+      .feature-image {
+        border-radius: $border-radius; // Ensure images have rounded corners
+        width: 60%; // Make images responsive
+        height: auto; // Maintain aspect ratio
+        margin-left: 75px;
+      }
+
+      .cta-button {
+        font-family: $font-main; // Apply font to call-to-action button
+        width: 100%;
+        background-color: $primary-color;
+        color: $text-light;
+        padding: $spacing-small $spacing-medium;
+        border-radius: $border-radius;
+        transition: background-color 0.3s ease, color 0.3s ease;
+
+        &:hover {
+          background-color: $text-light;
+          color: $primary-color;
+          border: 1px solid $primary-color;
+        }
+      }
+    }
+  }
+}

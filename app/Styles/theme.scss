@@ -1,0 +1,40 @@
+// app/Styles/theme.scss
+
+// Palette de couleurs
+$primary-color: #FF6B00;
+$secondary-color: #2ecc71;
+$background-dark: #FF6B00;
+$background-light: #ffffff;
+$text-dark: #000;
+$text-light: #ffffff;
+$text-muted: #cccccc;
+$background-light-alt: #f5f5f5;
+$hover-background: #4a4a4a;
+
+// AJOUTEZ CES VARIABLES MANQUANTES :
+$border-color: #e0e0e0;
+$border-color-light: #f0f0f0;
+$success-color: #2ecc71;
+$warning-color: #f39c12;
+$error-color: #e74c3c;
+
+// Fonts
+$font-main: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+
+// Marges et espacements
+$spacing-small: 8px;
+$spacing-medium: 16px;
+$spacing-large: 24px;
+$border-radius: 4px;
+
+// AJOUTEZ CES ESPACEMENTS MANQUANTS :
+$spacing-xsmall: 4px;
+$spacing-xlarge: 32px;
+
+//Width
+$frame-width-large: 1152px;
+
+// AJOUTEZ CES VARIABLES DE LARGEUR :
+$frame-width-small: 640px;
+$frame-width-medium: 768px;
+$frame-width-xlarge: 1280px;

@@ -1,0 +1,635 @@
+@import '../../app/Styles/theme.scss';
+
+// Variables pour le formulaire
+$shadow-subtle: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+$shadow-medium: 0 10px 15px -3px rgba(0, 0, 0, 0.08);
+$shadow-large: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+$transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+.container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+  padding: $spacing-medium;
+  width: 100%;
+  overflow-x: hidden;
+  
+  &, & *, & *::before, & *::after {
+    box-sizing: border-box;
+  }
+}
+
+.formWrapper {
+  background: white;
+  border-radius: 12px;
+  padding: $spacing-xlarge;
+  width: 100%;
+  max-width: 480px;
+  box-shadow: $shadow-large;
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  
+  & * {
+    box-sizing: border-box;
+    max-width: 100%;
+  }
+}
+
+.title {
+  font-size: 2rem;
+  text-align: center;
+  color: $primary-color;
+  margin-bottom: $spacing-large;
+  font-weight: 700;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-medium;
+  width: 100%;
+}
+
+.inputGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: $spacing-medium;
+  width: 100%;
+  
+  .label {
+    display: flex;
+    align-items: center;
+    gap: $spacing-xsmall;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: $text-dark;
+    width: 100%;
+    
+    .inputIcon {
+      font-size: 0.9rem;
+      color: $primary-color;
+      opacity: 0.7;
+      flex-shrink: 0;
+    }
+  }
+  
+  .passwordHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+  }
+  
+  .forgotPassword {
+    background: none;
+    border: none;
+    color: $primary-color;
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+    padding: 0;
+    white-space: nowrap;
+  }
+}
+
+.input {
+  padding: $spacing-medium;
+  border: 2px solid #e5e7eb;
+  border-radius: $border-radius;
+  font-size: 1rem;
+  width: 100% !important;
+  max-width: 100% !important;
+  transition: all 0.3s ease;
+  background-color: white;
+  display: block;
+  box-sizing: border-box !important;
+  
+  &:focus {
+    outline: none;
+    border-color: $primary-color;
+    box-shadow: 0 0 0 3px rgba($primary-color, 0.1);
+  }
+  
+  &:hover {
+    border-color: darken(#e5e7eb, 10%);
+  }
+  
+  &::placeholder {
+    color: #9ca3af;
+  }
+}
+
+.passwordWrapper {
+  position: relative;
+  width: 100%;
+  
+  .passwordInput {
+    padding-right: 3.5rem;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+}
+
+.passwordToggle {
+  position: absolute;
+  right: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: $text-muted;
+  cursor: pointer;
+  padding: 0.25rem;
+  font-size: 1rem;
+  transition: color 0.2s;
+  
+  &:hover {
+    color: $primary-color;
+  }
+}
+
+.checkboxGroup {
+  margin-bottom: $spacing-large;
+  width: 100%;
+  
+  .checkboxLabel {
+    display: flex;
+    align-items: center;
+    gap: $spacing-small;
+    cursor: pointer;
+    user-select: none;
+    width: fit-content;
+    
+    .checkbox {
+      display: none;
+      
+      &:checked + .checkboxCustom {
+        background-color: $primary-color;
+        border-color: $primary-color;
+        
+        &::after {
+          opacity: 1;
+        }
+      }
+    }
+    
+    .checkboxCustom {
+      width: 20px;
+      height: 20px;
+      border: 2px solid #d1d5db;
+      border-radius: 4px;
+      position: relative;
+      flex-shrink: 0;
+      transition: all 0.3s ease;
+      
+      &::after {
+        content: '';
+        position: absolute;
+        left: 5px;
+        top: 1px;
+        width: 6px;
+        height: 10px;
+        border: solid white;
+        border-width: 0 2px 2px 0;
+        transform: rotate(45deg);
+        opacity: 0;
+        transition: opacity 0.2s;
+      }
+    }
+    
+    .checkboxText {
+      font-size: 0.875rem;
+      color: $text-dark;
+      line-height: 1.5;
+      flex: 1;
+      min-width: 0;
+    }
+  }
+}
+
+.submitButton {
+  width: 100%;
+  padding: $spacing-medium;
+  background: linear-gradient(135deg, $primary-color, darken($primary-color, 10%));
+  color: white;
+  border: none;
+  border-radius: $border-radius;
+  font-size: 1.125rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: $spacing-small;
+  margin-bottom: $spacing-medium;
+  box-sizing: border-box;
+  
+  &:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: $shadow-medium;
+  }
+  
+  &:active:not(:disabled) {
+    transform: translateY(0);
+  }
+  
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+  
+  .buttonIcon {
+    font-size: 0.9rem;
+  }
+}
+
+.backgroundPattern {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: 
+    radial-gradient(circle at 20% 80%, rgba($primary-color, 0.05) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba($secondary-color, 0.05) 0%, transparent 50%);
+  z-index: 0;
+}
+
+.card {
+  background: white;
+  border-radius: 20px;
+  padding: $spacing-xlarge;
+  width: 100%;
+  max-width: 480px;
+  box-shadow: $shadow-large;
+  position: relative;
+  z-index: 1;
+  
+  & * {
+    box-sizing: border-box;
+  }
+}
+
+.header {
+  text-align: center;
+  margin-bottom: $spacing-large;
+
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: $spacing-small;
+    margin-bottom: $spacing-medium;
+    
+    .logoIcon {
+      font-size: 1.5rem;
+      color: $primary-color;
+    }
+    
+    .logoText {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: $text-dark;
+    }
+    
+    .logoBadge {
+      background: linear-gradient(135deg, $primary-color, lighten($primary-color, 10%));
+      color: white;
+      font-size: 0.7rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: 12px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+  }
+
+  .title {
+    font-size: 2rem;
+    font-weight: 700;
+    color: $text-dark;
+    margin-bottom: $spacing-small;
+    background: linear-gradient(135deg, $primary-color, darken($primary-color, 10%));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .subtitle {
+    color: $text-muted;
+    font-size: 1rem;
+    line-height: 1.5;
+    max-width: 400px;
+    margin: 0 auto;
+  }
+}
+
+.demoButton {
+  width: 100%;
+  padding: $spacing-medium;
+  background: linear-gradient(135deg, $secondary-color, darken($secondary-color, 10%));
+  color: white;
+  border: none;
+  border-radius: $border-radius;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: $spacing-small;
+  margin-bottom: $spacing-large;
+  box-shadow: 0 4px 12px rgba($secondary-color, 0.2);
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba($secondary-color, 0.3);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+
+  .demoIcon {
+    font-size: 1rem;
+  }
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  margin: $spacing-large 0;
+  color: $text-muted;
+
+  &::before,
+  &::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background-color: #e5e7eb;
+  }
+
+  .dividerText {
+    padding: 0 $spacing-medium;
+    font-size: 0.875rem;
+    font-weight: 500;
+  }
+}
+
+.errorInput {
+  border-color: #ef4444 !important;
+  
+  &:focus {
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1) !important;
+  }
+}
+
+.errorText {
+  color: #ef4444;
+  font-size: 0.75rem;
+  margin-top: 0.25rem;
+}
+
+.submitError {
+  background-color: #fee2e2;
+  color: #b91c1c;
+  padding: $spacing-medium;
+  border-radius: $border-radius;
+  font-size: 0.875rem;
+  margin-top: $spacing-medium;
+  text-align: center;
+  border: 1px solid #fecaca;
+}
+
+// === SECTION SOCIAL SIGNUP AVEC ICÔNES COLORÉES ===
+.socialSignup {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: $spacing-small;
+  margin-bottom: $spacing-large;
+
+  button {
+    padding: $spacing-medium;
+    border: 2px solid #e5e7eb;
+    border-radius: $border-radius;
+    background: white;
+    color: $text-dark;
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: $spacing-small;
+
+    &:hover {
+      border-color: $primary-color;
+      background-color: rgba($primary-color, 0.02);
+    }
+
+    svg {
+      width: 20px;
+      height: 20px;
+    }
+  }
+
+  .googleButton {
+    &:hover {
+      border-color: #4285f4;
+      background-color: rgba(66, 133, 244, 0.02);
+    }
+    
+    // Icône FontAwesome colorée (si vous utilisez FaGoogle)
+    .socialIcon {
+      color: #4285f4;
+      font-size: 1.2rem;
+    }
+  }
+
+  .microsoftButton {
+    &:hover {
+      border-color: #00a4ef;
+      background-color: rgba(0, 164, 239, 0.02);
+    }
+    
+    // Icône FontAwesome colorée (si vous utilisez FaMicrosoft)
+    .socialIcon {
+      color: #F25022;
+      font-size: 1.2rem;
+    }
+  }
+}
+
+// Styles pour les SVG (comme dans signup)
+.googleIcon,
+.microsoftIcon {
+  width: 20px;
+  height: 20px;
+}
+
+.footer {
+  text-align: center;
+  margin-top: $spacing-large;
+  padding-top: $spacing-large;
+  border-top: 1px solid #e5e7eb;
+
+  .footerText {
+    color: $text-dark;
+    font-size: 0.875rem;
+    margin-bottom: $spacing-small;
+
+    .signUpLink {
+      color: $primary-color;
+      text-decoration: none;
+      font-weight: 600;
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+
+  .disclaimer {
+    color: $text-muted;
+    font-size: 0.75rem;
+    line-height: 1.5;
+  }
+
+  .footerLink {
+    color: $primary-color;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+.securityInfo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: $spacing-small;
+  color: $text-muted;
+  font-size: 0.75rem;
+  margin-top: $spacing-large;
+  padding: $spacing-small;
+  border-radius: $border-radius;
+  background-color: rgba($primary-color, 0.03);
+
+  .securityIcon {
+    font-size: 0.9rem;
+    color: $primary-color;
+  }
+}
+
+.successOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.successModal {
+  background: white;
+  padding: $spacing-xlarge;
+  border-radius: 20px;
+  text-align: center;
+  max-width: 400px;
+  width: 90%;
+  box-shadow: $shadow-large;
+
+  .successIcon {
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto $spacing-medium;
+    font-size: 1.5rem;
+  }
+
+  .successTitle {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: $text-dark;
+    margin-bottom: $spacing-small;
+  }
+
+  .successText {
+    color: $text-muted;
+    line-height: 1.5;
+  }
+}
+
+// === MEDIA QUERIES CORRIGÉES ===
+@media (max-width: 768px) {
+  .container {
+    padding: $spacing-small;
+  }
+  
+  .card,
+  .formWrapper {
+    padding: $spacing-large $spacing-medium;
+    margin: 0 $spacing-small;
+    max-width: 95%;
+  }
+  
+  .title {
+    font-size: 1.75rem;
+  }
+  
+  .input {
+    padding: $spacing-medium $spacing-small;
+  }
+  
+  .submitButton {
+    padding: $spacing-medium $spacing-small;
+  }
+}
+
+@media (max-width: 480px) {
+  .card,
+  .formWrapper {
+    padding: $spacing-medium $spacing-small;
+  }
+  
+  .title {
+    font-size: 1.5rem;
+  }
+  
+  .inputGroup {
+    .passwordHeader {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: $spacing-xsmall;
+    }
+    
+    .forgotPassword {
+      align-self: flex-end;
+    }
+  }
+  
+  .socialSignup {
+    grid-template-columns: 1fr;
+    
+    button {
+      width: 100%;
+    }
+  }
+}

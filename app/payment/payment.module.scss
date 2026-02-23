@@ -1,0 +1,933 @@
+@import '../../app/Styles/theme.scss';
+
+$transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+$shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+$shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+$shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+$shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+$border-radius-lg: 12px;
+$border-radius-xl: 16px;
+
+.container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+  padding: $spacing-large;
+  position: relative;
+  font-family: $font-main;
+
+  @media (max-width: 1024px) {
+    padding: $spacing-medium;
+  }
+
+  @media (max-width: 768px) {
+    padding: $spacing-small;
+  }
+}
+
+.backgroundPattern {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: 
+    radial-gradient(circle at 20% 80%, rgba($primary-color, 0.03) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba($secondary-color, 0.03) 0%, transparent 50%);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.paymentLayout {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: $spacing-large;
+  max-width: 1280px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+
+  @media (max-width: 1024px) {
+    grid-template-columns: 1fr;
+    max-width: 800px;
+  }
+}
+
+.paymentForm {
+  background: white;
+  border-radius: $border-radius-xl;
+  padding: $spacing-xlarge;
+  box-shadow: $shadow-xl;
+
+  @media (max-width: 768px) {
+    padding: $spacing-large;
+  }
+}
+
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  gap: $spacing-xsmall;
+  color: $text-muted;
+  text-decoration: none;
+  font-size: 0.875rem;
+  font-weight: 500;
+  margin-bottom: $spacing-large;
+  transition: $transition-smooth;
+
+  &:hover {
+    color: $primary-color;
+    transform: translateX(-4px);
+  }
+}
+
+.progressBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: $spacing-xlarge;
+  position: relative;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 16px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: #e5e7eb;
+    z-index: 1;
+  }
+
+  .progressStep {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: $spacing-xsmall;
+    position: relative;
+    z-index: 2;
+    background: white;
+    padding: 0 $spacing-small;
+
+    .stepNumber {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: white;
+      border: 2px solid #e5e7eb;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      font-size: 0.875rem;
+      color: $text-muted;
+      transition: $transition-smooth;
+    }
+
+    .stepLabel {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: $text-muted;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    &.active {
+      .stepNumber {
+        background: $primary-color;
+        border-color: $primary-color;
+        color: white;
+      }
+      .stepLabel {
+        color: $primary-color;
+      }
+    }
+
+    &.completed {
+      .stepNumber {
+        background: #10b981;
+        border-color: #10b981;
+        color: white;
+        &::after {
+          content: '✓';
+          font-size: 1rem;
+        }
+        span {
+          display: none;
+        }
+      }
+    }
+  }
+}
+
+.section {
+  margin-bottom: $spacing-xlarge;
+
+  .sectionTitle {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: $text-dark;
+    margin-bottom: $spacing-large;
+  }
+}
+
+.formGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: $spacing-medium;
+
+  @media (max-width: 640px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.inputGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: $spacing-medium;
+
+  label {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: $text-dark;
+  }
+
+  input, select {
+    padding: $spacing-medium;
+    border: 2px solid #e5e7eb;
+    border-radius: $border-radius-lg;
+    font-size: 1rem;
+    transition: $transition-smooth;
+    background: white;
+
+    &:focus {
+      outline: none;
+      border-color: $primary-color;
+      box-shadow: 0 0 0 3px rgba($primary-color, 0.1);
+    }
+
+    &:hover {
+      border-color: darken(#e5e7eb, 10%);
+    }
+
+    &::placeholder {
+      color: #9ca3af;
+    }
+
+    &.error {
+      border-color: #ef4444;
+      
+      &:focus {
+        box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+      }
+    }
+  }
+
+  select {
+    cursor: pointer;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3E%3Cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3E%3C/svg%3E");
+    background-position: right 1rem center;
+    background-repeat: no-repeat;
+    background-size: 1.5em 1.5em;
+    padding-right: 2.5rem;
+  }
+}
+
+.errorText {
+  color: #ef4444;
+  font-size: 0.75rem;
+  margin-top: 0.25rem;
+}
+
+.successText {
+  color: #10b981;
+  font-size: 0.75rem;
+  margin-top: 0.25rem;
+}
+
+.paymentMethods {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-small;
+  margin-bottom: $spacing-large;
+
+  .paymentMethod {
+    display: flex;
+    align-items: center;
+    gap: $spacing-medium;
+    padding: $spacing-medium;
+    border: 2px solid #e5e7eb;
+    border-radius: $border-radius-lg;
+    background: white;
+    cursor: pointer;
+    transition: $transition-smooth;
+    width: 100%;
+
+    &:hover {
+      border-color: $primary-color;
+      background: rgba($primary-color, 0.02);
+    }
+
+    &.selected {
+      border-color: $primary-color;
+      background: rgba($primary-color, 0.05);
+      position: relative;
+
+      &::after {
+        content: '✓';
+        position: absolute;
+        right: $spacing-medium;
+        color: $primary-color;
+        font-weight: bold;
+        font-size: 1.25rem;
+      }
+    }
+
+    .methodIcon {
+      font-size: 1.5rem;
+      color: $text-dark;
+    }
+
+    .methodInfo {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+
+      .methodName {
+        font-weight: 600;
+        color: $text-dark;
+      }
+
+      .methodDescription {
+        font-size: 0.75rem;
+        color: $text-muted;
+      }
+    }
+  }
+}
+
+.cardForm {
+  background: #f9fafb;
+  padding: $spacing-large;
+  border-radius: $border-radius-lg;
+  margin-top: $spacing-medium;
+
+  .acceptedCards {
+    display: flex;
+    gap: $spacing-small;
+    margin-bottom: $spacing-large;
+
+    .cardIcon {
+      font-size: 2rem;
+      color: $text-muted;
+      transition: $transition-smooth;
+
+      &:hover {
+        color: $primary-color;
+      }
+    }
+  }
+
+  .cardInput {
+    font-family: 'Courier New', monospace;
+    letter-spacing: 1px;
+  }
+}
+
+.redirectNotice {
+  display: flex;
+  align-items: center;
+  gap: $spacing-medium;
+  padding: $spacing-large;
+  background: linear-gradient(135deg, #f8fafc, #f1f5f9);
+  border-radius: $border-radius-lg;
+  margin-top: $spacing-medium;
+
+  .redirectIcon {
+    font-size: 2rem;
+    color: $primary-color;
+  }
+
+  p {
+    color: $text-dark;
+    font-size: 0.875rem;
+    margin: 0;
+  }
+}
+
+.cryptoAddress {
+  padding: $spacing-large;
+  background: #f9fafb;
+  border-radius: $border-radius-lg;
+  margin-top: $spacing-medium;
+
+  p {
+    color: $text-dark;
+    font-size: 0.875rem;
+    margin-bottom: $spacing-small;
+  }
+
+  .addressBox {
+    display: flex;
+    align-items: center;
+    gap: $spacing-small;
+    background: white;
+    padding: $spacing-medium;
+    border: 2px solid #e5e7eb;
+    border-radius: $border-radius-lg;
+    margin-bottom: $spacing-small;
+
+    code {
+      font-family: 'Courier New', monospace;
+      font-size: 0.875rem;
+      color: $text-dark;
+      flex: 1;
+    }
+
+    .copyButton {
+      padding: $spacing-xsmall $spacing-medium;
+      background: white;
+      border: 1px solid #e5e7eb;
+      border-radius: $border-radius;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: $text-dark;
+      cursor: pointer;
+      transition: $transition-smooth;
+
+      &:hover {
+        background: $primary-color;
+        border-color: $primary-color;
+        color: white;
+      }
+    }
+  }
+
+  .cryptoNote {
+    color: $text-muted;
+    font-size: 0.75rem;
+  }
+}
+
+.checkboxGroup {
+  margin-top: $spacing-large;
+  
+  .checkboxLabel {
+    display: flex;
+    align-items: center;
+    gap: $spacing-small;
+    cursor: pointer;
+    user-select: none;
+
+    input[type="checkbox"] {
+      display: none;
+
+      &:checked + .checkboxCustom {
+        background-color: $primary-color;
+        border-color: $primary-color;
+        
+        &::after {
+          opacity: 1;
+        }
+      }
+    }
+
+    .checkboxCustom {
+      width: 20px;
+      height: 20px;
+      border: 2px solid #d1d5db;
+      border-radius: 4px;
+      position: relative;
+      flex-shrink: 0;
+      transition: $transition-smooth;
+
+      &::after {
+        content: '';
+        position: absolute;
+        left: 6px;
+        top: 2px;
+        width: 5px;
+        height: 10px;
+        border: solid white;
+        border-width: 0 2px 2px 0;
+        transform: rotate(45deg);
+        opacity: 0;
+        transition: opacity 0.2s;
+      }
+    }
+
+    .checkboxText {
+      font-size: 0.875rem;
+      color: $text-dark;
+      line-height: 1.5;
+    }
+  }
+}
+
+.formActions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: $spacing-xlarge;
+  gap: $spacing-medium;
+
+  @media (max-width: 640px) {
+    flex-direction: column;
+  }
+}
+
+.primaryButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: $spacing-small;
+  padding: $spacing-medium $spacing-xlarge;
+  background: linear-gradient(135deg, $primary-color, darken($primary-color, 10%));
+  color: white;
+  border: none;
+  border-radius: $border-radius-lg;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: $transition-smooth;
+  text-decoration: none;
+  flex: 1;
+
+  &:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: $shadow-lg;
+  }
+
+  &:active:not(:disabled) {
+    transform: translateY(0);
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  svg {
+    font-size: 1rem;
+  }
+
+  .spinner {
+    width: 1rem;
+    height: 1rem;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-top-color: white;
+    border-radius: 50%;
+    animation: spin 0.6s linear infinite;
+  }
+}
+
+.secondaryButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: $spacing-small;
+  padding: $spacing-medium $spacing-xlarge;
+  background: white;
+  color: $text-dark;
+  border: 2px solid #e5e7eb;
+  border-radius: $border-radius-lg;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: $transition-smooth;
+  text-decoration: none;
+  flex: 1;
+
+  &:hover {
+    border-color: $primary-color;
+    background: rgba($primary-color, 0.02);
+  }
+
+  svg {
+    font-size: 1rem;
+  }
+}
+
+.securityBadges {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: $spacing-xlarge;
+  margin-top: $spacing-xlarge;
+  padding-top: $spacing-large;
+  border-top: 1px solid #e5e7eb;
+
+  .securityBadge {
+    display: flex;
+    align-items: center;
+    gap: $spacing-xsmall;
+    color: $text-muted;
+    font-size: 0.75rem;
+
+    svg {
+      color: $primary-color;
+    }
+  }
+
+  @media (max-width: 640px) {
+    flex-direction: column;
+    gap: $spacing-medium;
+  }
+}
+
+.orderSummary {
+  .summaryCard {
+    background: white;
+    border-radius: $border-radius-xl;
+    padding: $spacing-xlarge;
+    box-shadow: $shadow-xl;
+    position: sticky;
+    top: $spacing-large;
+
+    @media (max-width: 1024px) {
+      position: static;
+    }
+
+    .summaryTitle {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: $text-dark;
+      margin-bottom: $spacing-large;
+    }
+
+    .planDetails {
+      background: linear-gradient(135deg, #f8fafc, #f1f5f9);
+      padding: $spacing-large;
+      border-radius: $border-radius-lg;
+      margin-bottom: $spacing-large;
+
+      .planHeader {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: $spacing-medium;
+
+        .planName {
+          font-weight: 600;
+          color: $text-dark;
+        }
+
+        .planPrice {
+          font-weight: 700;
+          color: $primary-color;
+          font-size: 1.25rem;
+        }
+      }
+
+      .planFeatures {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+
+        li {
+          display: flex;
+          align-items: center;
+          gap: $spacing-small;
+          color: $text-muted;
+          font-size: 0.875rem;
+          margin-bottom: $spacing-small;
+
+          svg {
+            color: #10b981;
+            font-size: 0.875rem;
+          }
+
+          &:last-child {
+            margin-bottom: 0;
+          }
+        }
+      }
+    }
+
+    .promoCode {
+      margin-bottom: $spacing-large;
+
+      label {
+        display: block;
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: $text-dark;
+        margin-bottom: $spacing-small;
+      }
+
+      .promoInput {
+        display: flex;
+        gap: $spacing-small;
+
+        input {
+          flex: 1;
+          padding: $spacing-medium;
+          border: 2px solid #e5e7eb;
+          border-radius: $border-radius-lg;
+          font-size: 0.875rem;
+          transition: $transition-smooth;
+
+          &:focus {
+            outline: none;
+            border-color: $primary-color;
+            box-shadow: 0 0 0 3px rgba($primary-color, 0.1);
+          }
+
+          &:disabled {
+            background: #f3f4f6;
+            cursor: not-allowed;
+          }
+        }
+
+        button {
+          padding: $spacing-medium $spacing-large;
+          background: white;
+          color: $text-dark;
+          border: 2px solid #e5e7eb;
+          border-radius: $border-radius-lg;
+          font-size: 0.875rem;
+          font-weight: 600;
+          cursor: pointer;
+          transition: $transition-smooth;
+
+          &:hover:not(:disabled) {
+            border-color: $primary-color;
+            background: rgba($primary-color, 0.02);
+          }
+
+          &:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+          }
+        }
+      }
+    }
+
+    .priceBreakdown {
+      margin-bottom: $spacing-large;
+      padding-bottom: $spacing-large;
+      border-bottom: 1px solid #e5e7eb;
+
+      .priceRow {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: $spacing-small;
+        color: $text-muted;
+        font-size: 0.875rem;
+
+        .discount {
+          color: #10b981;
+        }
+      }
+
+      .totalRow {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-top: $spacing-medium;
+        font-size: 1.125rem;
+        font-weight: 700;
+        color: $text-dark;
+
+        .totalAmount {
+          color: $primary-color;
+        }
+      }
+    }
+
+    .billingInfo {
+      text-align: center;
+      margin-bottom: $spacing-large;
+
+      .billingCycle {
+        font-weight: 600;
+        color: $text-dark;
+        margin-bottom: $spacing-xsmall;
+      }
+
+      .cancelAnytime {
+        color: $text-muted;
+        font-size: 0.75rem;
+      }
+    }
+
+    .guarantee {
+      display: flex;
+      align-items: flex-start;
+      gap: $spacing-small;
+      padding: $spacing-medium;
+      background: #f9fafb;
+      border-radius: $border-radius-lg;
+
+      svg {
+        color: $primary-color;
+        font-size: 1.25rem;
+        flex-shrink: 0;
+      }
+
+      div {
+        display: flex;
+        flex-direction: column;
+
+        strong {
+          font-size: 0.875rem;
+          color: $text-dark;
+          margin-bottom: 0.25rem;
+        }
+
+        span {
+          font-size: 0.75rem;
+          color: $text-muted;
+        }
+      }
+    }
+  }
+}
+
+.confirmationCard {
+  max-width: 600px;
+  margin: $spacing-xlarge auto;
+  background: white;
+  border-radius: $border-radius-xl;
+  padding: $spacing-xlarge;
+  box-shadow: $shadow-xl;
+  text-align: center;
+  animation: slideUp 0.6s ease-out;
+
+  .successAnimation {
+    margin-bottom: $spacing-large;
+
+    .successIcon {
+      font-size: 4rem;
+      color: #10b981;
+      animation: scaleIn 0.4s ease-out;
+    }
+  }
+
+  .confirmationTitle {
+    font-size: 2rem;
+    font-weight: 700;
+    color: $text-dark;
+    margin-bottom: $spacing-medium;
+    background: linear-gradient(135deg, $primary-color, darken($primary-color, 10%));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .confirmationMessage {
+    color: $text-muted;
+    font-size: 1rem;
+    line-height: 1.6;
+    margin-bottom: $spacing-xlarge;
+  }
+
+  .confirmationDetails {
+    .receipt {
+      background: #f9fafb;
+      border-radius: $border-radius-lg;
+      padding: $spacing-large;
+      margin-bottom: $spacing-large;
+      text-align: left;
+
+      .receiptHeader {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: $spacing-large;
+        padding-bottom: $spacing-medium;
+        border-bottom: 1px solid #e5e7eb;
+
+        h3 {
+          font-size: 1rem;
+          font-weight: 600;
+          color: $text-dark;
+          margin: 0;
+        }
+
+        .receiptNumber {
+          font-size: 0.75rem;
+          color: $text-muted;
+          font-family: monospace;
+        }
+      }
+
+      .receiptContent {
+        .receiptRow {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          margin-bottom: $spacing-small;
+          font-size: 0.875rem;
+          color: $text-muted;
+
+          .discount {
+            color: #10b981;
+          }
+        }
+
+        .receiptTotal {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          margin-top: $spacing-medium;
+          padding-top: $spacing-medium;
+          border-top: 1px solid #e5e7eb;
+          font-weight: 600;
+          color: $text-dark;
+
+          .totalAmount {
+            font-size: 1.125rem;
+            color: $primary-color;
+          }
+        }
+      }
+    }
+
+    .confirmationActions {
+      display: flex;
+      flex-direction: column;
+      gap: $spacing-medium;
+
+      .primaryButton, .secondaryButton {
+        width: 100%;
+      }
+    }
+  }
+
+  .confirmationEmail {
+    margin-top: $spacing-xlarge;
+    color: $text-muted;
+    font-size: 0.75rem;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}

@@ -1,0 +1,463 @@
+@import '../../app//Styles/theme.scss';
+
+.navbar {
+  font-family: $font-main; 
+  background-color: rgba($background-light, 0.95);
+  backdrop-filter: blur(10px);
+  color: $primary-color;
+  padding: $spacing-small;
+  position: sticky;  
+  top: 0;           
+  z-index: 1000;    
+  border-bottom: 1px solid rgba($border-color, 0.8);
+  box-shadow: 0 2px 20px rgba(0, 0, 0, 0.05);
+  transition: all 0.3s ease;
+
+  .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: $frame-width-large;
+    margin: auto;
+    padding: 0 $spacing-medium;
+    flex-wrap: nowrap;
+    overflow: hidden;
+    height: 70px;
+  }
+
+  .logo {
+    flex-shrink: 0;
+    
+    a {
+      display: flex;
+      align-items: center;
+      color: $primary-color;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1.8rem;
+      gap: $spacing-xsmall;
+      transition: all 0.3s ease;
+
+      &:hover {
+        opacity: 0.9;
+      }
+    }
+
+    .logoText {
+      color: $primary-color;
+      background: linear-gradient(135deg, $primary-color 0%, $secondary-color 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .logoBadge {
+      background: linear-gradient(135deg, $secondary-color 0%, $primary-color 100%);
+      color: white;
+      font-size: 0.7rem;
+      padding: 0.1rem 0.5rem;
+      border-radius: 12px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+  }
+
+  .menu {
+    display: flex;
+    justify-content: center;
+    flex-grow: 1;
+    margin: 0 $spacing-medium; 
+    font-family: $font-main; 
+
+    li {
+      margin: 0 $spacing-small;
+      list-style: none;
+      color: $text-dark;
+      position: relative;
+      display: flex;
+      align-items: center;
+
+      a {
+        color: $text-dark;
+        font-size: 1rem;
+        text-decoration: none;
+        font-weight: 500;
+        padding: $spacing-xsmall $spacing-small;
+        border-radius: $border-radius;
+        transition: all 0.2s ease;
+
+        &:hover {
+          color: $primary-color;
+          background-color: rgba($primary-color, 0.05);
+        }
+      }
+      
+      .nav-chevron {
+        margin-left: 0.25rem;
+        font-size: 0.8rem;
+        color: $text-muted;
+        transition: transform 0.3s ease;
+      }
+
+      &:hover .nav-chevron {
+        transform: rotate(180deg);
+      }
+    }
+
+    @media (max-width: 1024px) {
+      display: none;
+      
+      &.open {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background-color: $background-light;
+        padding: $spacing-medium;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        border-top: 1px solid $border-color;
+        
+        li {
+          margin: $spacing-xsmall 0;
+          width: 100%;
+          
+          a {
+            display: block;
+            padding: $spacing-small;
+            width: 100%;
+          }
+        }
+      }
+    }
+  }
+
+  .actionsContainer {
+    display: flex;
+    align-items: center;
+    gap: $spacing-medium;
+    flex-shrink: 0;
+  }
+
+  .demoButton {
+    background: linear-gradient(135deg, $secondary-color 0%, $primary-color 100%);
+    color: white;
+    border: none;
+    padding: 0.6rem 1.2rem;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    box-shadow: 0 4px 12px rgba($secondary-color, 0.2);
+
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba($secondary-color, 0.3);
+    }
+
+    &:active {
+      transform: translateY(0);
+    }
+
+    .demoButtonText {
+      white-space: nowrap;
+    }
+  }
+
+  .authContainer {
+    display: flex;
+    gap: $spacing-small;
+    align-items: center;
+
+    button {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.6rem 1.2rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border: none;
+      white-space: nowrap;
+    }
+
+    .signInButton {
+      background: transparent;
+      color: $text-dark;
+      border: 1px solid $border-color;
+
+      &:hover {
+        background-color: rgba($primary-color, 0.05);
+        border-color: $primary-color;
+        color: $primary-color;
+      }
+
+      .buttonIcon {
+        font-size: 0.9rem;
+      }
+    }
+
+    .signUpButton {
+      background: linear-gradient(135deg, $primary-color 0%, lighten($primary-color, 10%) 100%);
+      color: white;
+      box-shadow: 0 4px 12px rgba($primary-color, 0.2);
+
+      &:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 16px rgba($primary-color, 0.3);
+      }
+
+      &:active {
+        transform: translateY(0);
+      }
+
+      .buttonIcon {
+        font-size: 0.9rem;
+      }
+    }
+  }
+
+  .userMenuContainer {
+    position: relative;
+  }
+
+  .userButton {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: transparent;
+    border: 1px solid $border-color;
+    padding: 0.5rem 0.9rem;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background-color: white;
+
+    &:hover {
+      border-color: $primary-color;
+      background-color: rgba($primary-color, 0.05);
+    }
+
+    .userIcon {
+      color: $primary-color;
+      font-size: 0.9rem;
+    }
+
+    .userName {
+      font-weight: 600;
+      color: $text-dark;
+      font-size: 0.9rem;
+    }
+
+    .userChevron {
+      font-size: 0.7rem;
+      color: $text-muted;
+      transition: transform 0.3s ease;
+    }
+
+    &[aria-expanded="true"] .userChevron {
+      transform: rotate(180deg);
+    }
+  }
+
+  .userDropdown {
+    position: absolute;
+    top: calc(100% + 0.5rem);
+    right: 0;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    border: 1px solid $border-color;
+    min-width: 250px;
+    z-index: 1001;
+    overflow: hidden;
+    animation: slideDown 0.2s ease-out;
+
+    .userInfo {
+      padding: $spacing-medium;
+      border-bottom: 1px solid $border-color-light;
+      background: linear-gradient(135deg, rgba($primary-color, 0.05) 0%, rgba($secondary-color, 0.05) 100%);
+
+      .userEmail {
+        color: $text-muted;
+        font-size: 0.85rem;
+        margin: 0;
+      }
+    }
+
+    .userDropdownMenu {
+      padding: $spacing-xsmall 0;
+    }
+
+    .dropdownItem {
+      display: block;
+      padding: 0.75rem $spacing-medium;
+      color: $text-dark;
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: all 0.2s ease;
+      border: none;
+      background: none;
+      width: 100%;
+      text-align: left;
+      cursor: pointer;
+
+      &:hover {
+        background-color: rgba($primary-color, 0.05);
+        color: $primary-color;
+      }
+    }
+
+    .dropdownDivider {
+      height: 1px;
+      background-color: $border-color-light;
+      margin: $spacing-xsmall 0;
+    }
+
+    .logoutItem {
+      color: #ef4444;
+      
+      &:hover {
+        background-color: rgba(239, 68, 68, 0.05);
+      }
+    }
+  }
+
+  .hamburger {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: $spacing-xsmall;
+    margin-left: $spacing-small;
+
+    .hamburgerIcon {
+      width: 24px;
+      height: 24px;
+      color: $text-dark;
+      transition: transform 0.3s ease;
+    }
+
+    &:hover .hamburgerIcon {
+      color: $primary-color;
+    }
+
+    @media (max-width: 1024px) {
+      display: block;
+    }
+  }
+
+  // Breadcrumbs
+  .breadcrumbs {
+    margin-top: $spacing-small;
+    color: $text-muted;
+    font-size: 0.875rem;
+    font-family: $font-main;
+    padding: 0 $spacing-medium;
+    max-width: $frame-width-large;
+    margin: $spacing-small auto 0;
+    
+    a {
+      color: $text-muted;
+      text-decoration: none;
+      transition: color 0.2s ease;
+
+      &:hover {
+        color: $primary-color;
+        text-decoration: underline;
+      }
+    }
+  }
+
+  // Responsive Adjustments
+  @media (max-width: 1024px) {
+    .container {
+      padding: 0 $spacing-small;
+    }
+
+    .actionsContainer {
+      margin-left: auto;
+    }
+
+    .demoButton {
+      display: none;
+    }
+
+    .authContainer {
+      .signInButton, .signUpButton {
+        padding: 0.5rem 0.9rem;
+        font-size: 0.85rem;
+      }
+    }
+  }
+
+  @media (max-width: 768px) {
+    .container {
+      flex-wrap: wrap;
+      height: auto;
+      padding: $spacing-small;
+    }
+
+    .logo {
+      order: 1;
+    }
+
+    .hamburger {
+      order: 2;
+      margin-left: auto;
+    }
+
+    .actionsContainer {
+      order: 3;
+      width: 100%;
+      justify-content: center;
+      margin-top: $spacing-small;
+      display: none;
+      
+      &.mobileVisible {
+        display: flex;
+      }
+    }
+
+    .authContainer {
+      width: 100%;
+      justify-content: stretch;
+      
+      button {
+        flex: 1;
+        justify-content: center;
+      }
+    }
+
+    .breadcrumbs {
+      padding: 0 $spacing-small;
+      font-size: 0.8rem;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .logo {
+      a {
+        font-size: 1.5rem;
+      }
+    }
+  }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

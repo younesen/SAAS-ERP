@@ -1,0 +1,485 @@
+@import '../../app/Styles/theme.scss';
+
+// Variables supplémentaires pour le formulaire
+$shadow-subtle: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+$shadow-medium: 0 10px 15px -3px rgba(0, 0, 0, 0.08);
+$shadow-large: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+$transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+.container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+  padding: $spacing-medium;
+  position: relative;
+  overflow: hidden;
+}
+
+.backgroundPattern {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: 
+    radial-gradient(circle at 20% 80%, rgba($primary-color, 0.05) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba($secondary-color, 0.05) 0%, transparent 50%);
+  z-index: 0;
+}
+
+.card {
+  background: white;
+  border-radius: 20px;
+  padding: $spacing-xlarge;
+  width: 100%;
+  max-width: 800px;
+  box-shadow: $shadow-large;
+  position: relative;
+  z-index: 1;
+  animation: slideUp 0.6s ease-out;
+
+  @media (max-width: 768px) {
+    padding: $spacing-large;
+    margin: $spacing-small;
+  }
+}
+
+.header {
+  text-align: center;
+  margin-bottom: $spacing-xlarge;
+
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: $spacing-small;
+    margin-bottom: $spacing-medium;
+    
+    .logoIcon {
+      font-size: 1.5rem;
+      color: $primary-color;
+    }
+    
+    .logoText {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: $text-dark;
+    }
+    
+    .logoBadge {
+      background: linear-gradient(135deg, $primary-color, lighten($primary-color, 10%));
+      color: white;
+      font-size: 0.7rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: 12px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+  }
+
+  .title {
+    font-size: 2.25rem;
+    font-weight: 700;
+    color: $text-dark;
+    margin-bottom: $spacing-small;
+    background: linear-gradient(135deg, $primary-color, darken($primary-color, 10%));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    @media (max-width: 768px) {
+      font-size: 1.75rem;
+    }
+  }
+
+  .subtitle {
+    color: $text-muted;
+    font-size: 1.125rem;
+    line-height: 1.6;
+    max-width: 500px;
+    margin: 0 auto;
+  }
+}
+
+.form {
+  .formGrid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: $spacing-medium;
+    margin-bottom: $spacing-large;
+
+    @media (max-width: 768px) {
+      grid-template-columns: 1fr;
+      gap: $spacing-small;
+    }
+  }
+
+  .inputGroup {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+
+    .label {
+      display: flex;
+      align-items: center;
+      gap: $spacing-xsmall;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: $text-dark;
+
+      .inputIcon {
+        font-size: 0.9rem;
+        color: $primary-color;
+        opacity: 0.7;
+      }
+    }
+
+    .input {
+      padding: $spacing-medium;
+      border: 2px solid #e5e7eb;
+      border-radius: $border-radius;
+      font-size: 1rem;
+      transition: $transition-smooth;
+      background-color: white;
+
+      &:focus {
+        outline: none;
+        border-color: $primary-color;
+        box-shadow: 0 0 0 3px rgba($primary-color, 0.1);
+      }
+
+      &:hover {
+        border-color: darken(#e5e7eb, 10%);
+      }
+
+      &::placeholder {
+        color: #9ca3af;
+      }
+    }
+
+    .errorInput {
+      border-color: #ef4444;
+      
+      &:focus {
+        box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+      }
+    }
+
+    .errorText {
+      color: #ef4444;
+      font-size: 0.75rem;
+      margin-top: 0.25rem;
+    }
+
+    .optional {
+      color: $text-muted;
+      font-weight: 400;
+      font-size: 0.75rem;
+    }
+  }
+}
+
+.passwordStrength {
+  margin-top: $spacing-xsmall;
+
+  .strengthMeter {
+    display: flex;
+    gap: 0.25rem;
+    margin-bottom: 0.25rem;
+
+    .strengthBar {
+      flex: 1;
+      height: 4px;
+      background-color: #e5e7eb;
+      border-radius: 2px;
+      transition: $transition-smooth;
+
+      &.strength1 { background-color: #ef4444; }
+      &.strength2 { background-color: #f97316; }
+      &.strength3 { background-color: #eab308; }
+      &.strength4 { background-color: #22c55e; }
+      &.strength5 { background-color: #10b981; }
+    }
+  }
+
+  .strengthText {
+    font-size: 0.75rem;
+    color: $text-muted;
+  }
+}
+
+.passwordRequirements {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: $spacing-small;
+
+  .requirement {
+    display: flex;
+    align-items: center;
+    gap: $spacing-xsmall;
+    font-size: 0.75rem;
+    color: $text-muted;
+
+    svg {
+      font-size: 0.7rem;
+      opacity: 0.3;
+    }
+
+    &.requirementMet {
+      color: #10b981;
+      
+      svg {
+        opacity: 1;
+      }
+    }
+  }
+}
+
+.checkboxGroup {
+  margin-bottom: $spacing-medium;
+  
+  .checkboxLabel {
+    display: flex;
+    align-items: flex-start;
+    gap: $spacing-small;
+    cursor: pointer;
+    user-select: none;
+
+    .checkbox {
+      display: none;
+
+      &:checked + .checkboxCustom {
+        background-color: $primary-color;
+        border-color: $primary-color;
+        
+        &::after {
+          opacity: 1;
+        }
+      }
+    }
+
+    .checkboxCustom {
+      width: 20px;
+      height: 20px;
+      border: 2px solid #d1d5db;
+      border-radius: 4px;
+      position: relative;
+      flex-shrink: 0;
+      transition: $transition-smooth;
+      margin-top: 0.125rem;
+
+      &::after {
+        content: '';
+        position: absolute;
+        left: 5px;
+        top: 1px;
+        width: 6px;
+        height: 10px;
+        border: solid white;
+        border-width: 0 2px 2px 0;
+        transform: rotate(45deg);
+        opacity: 0;
+        transition: opacity 0.2s;
+      }
+    }
+
+    .checkboxText {
+      font-size: 0.875rem;
+      color: $text-dark;
+      line-height: 1.5;
+    }
+
+    .checkboxLink {
+      color: $primary-color;
+      text-decoration: none;
+      font-weight: 600;
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+}
+
+.submitButton {
+  width: 100%;
+  padding: $spacing-medium;
+  background: linear-gradient(135deg, $primary-color, darken($primary-color, 10%));
+  color: white;
+  border: none;
+  border-radius: $border-radius;
+  font-size: 1.125rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: $transition-smooth;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: $spacing-small;
+  margin-top: $spacing-large;
+
+  &:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: $shadow-medium;
+  }
+
+  &:active:not(:disabled) {
+    transform: translateY(0);
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  .buttonIcon {
+    font-size: 0.9rem;
+  }
+}
+
+.submitError {
+  background-color: #fee2e2;
+  color: #b91c1c;
+  padding: $spacing-medium;
+  border-radius: $border-radius;
+  font-size: 0.875rem;
+  margin-top: $spacing-medium;
+  text-align: center;
+  border: 1px solid #fecaca;
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  margin: $spacing-xlarge 0;
+  color: $text-muted;
+
+  &::before,
+  &::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background-color: #e5e7eb;
+  }
+
+  .dividerText {
+    padding: 0 $spacing-medium;
+    font-size: 0.875rem;
+    font-weight: 500;
+  }
+}
+
+.socialSignup {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-small;
+
+  button {
+    width: 100%;
+    padding: $spacing-medium;
+    border: 2px solid #e5e7eb;
+    border-radius: $border-radius;
+    background: white;
+    color: $text-dark;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: $transition-smooth;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: $spacing-medium;
+
+    &:hover {
+      border-color: $primary-color;
+      background-color: rgba($primary-color, 0.02);
+    }
+
+    svg {
+      width: 20px;
+      height: 20px;
+    }
+  }
+
+  .googleButton {
+    &:hover {
+      border-color: #4285f4;
+      background-color: rgba(66, 133, 244, 0.02);
+    }
+  }
+
+  .microsoftButton {
+    &:hover {
+      border-color: #00a4ef;
+      background-color: rgba(0, 164, 239, 0.02);
+    }
+  }
+}
+
+.footer {
+  text-align: center;
+  margin-top: $spacing-xlarge;
+  padding-top: $spacing-large;
+  border-top: 1px solid #e5e7eb;
+
+  .footerText {
+    color: $text-dark;
+    font-size: 0.875rem;
+
+    .signInLink {
+      color: $primary-color;
+      text-decoration: none;
+      font-weight: 600;
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+
+  .disclaimer {
+    color: $text-muted;
+    font-size: 0.75rem;
+    margin-top: $spacing-small;
+    line-height: 1.5;
+  }
+}
+
+// Animations
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// Success Message
+.successMessage {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: linear-gradient(135deg, #10b981, #059669);
+  color: white;
+  padding: $spacing-medium $spacing-large;
+  border-radius: $border-radius;
+  box-shadow: $shadow-medium;
+  z-index: 1000;
+  animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(100px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
